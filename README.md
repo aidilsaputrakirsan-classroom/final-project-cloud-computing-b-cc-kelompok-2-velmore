@@ -42,50 +42,66 @@ Sistem ini memudahkan admin dalam pencatatan data perpustakaan serta memberikan 
    Pengguna dapat mencari buku berdasarkan judul, penulis, atau tahun terbit.
 
 
-## Tech Stack
+# 🚀 1. Tech Stack Lengkap
 
-### Backend
-- **Laravel 12.0** - PHP Framework
-- **Livewire 3.5** - Full-stack framework untuk Laravel (includes Alpine.js)
-- **Spatie Laravel Permission 6.7** - Role dan permission management
-- **MySQL** - Database
+## 🖥 Backend
+| Teknologi | Status | Deskripsi |
+|----------|--------|-----------|
+| **Laravel 12.x** | ✔️ | Framework backend utama (routing, middleware, controller). |
+| **Livewire 3.x** | ✔️ | Komponen interaktif tanpa perlu JavaScript manual. |
+| **Supabase PostgreSQL** | ✔️ | Database utama (CRUD via REST API). |
+| **Supabase REST API** | ✔️ | Endpoint utama untuk query table Supabase. |
+| **Guzzle HTTP 7.x** | ✔️ | Untuk komunikasi HTTP ke Supabase. |
+| **Laravel Session Auth** | ✔️ | Menyimpan session user setelah login. |
+| **Laravel Validation** | ✔️ | Validasi server-side untuk form. |
 
-### Frontend
-- **Bootstrap 5** - CSS Framework
-- **Sass 1.43.4** - CSS Preprocessor dengan design token system
-- **Material Design Icons (MDI)** - Icon library
-- **Font Awesome** - Additional icon library
-- **jQuery** - For DataTables plugin
-- **Alpine.js** - JavaScript framework (included via Livewire)
-- **Dark Mode Support** - Dynamic theme switching (light/dark)
+---
 
-### Libraries & Packages
-- **Barryvdh DomPDF 3.0** - PDF generation
-- **Maatwebsite Excel 3.1** - Excel import/export
-- **Laravel Sanctum 4.0** - API authentication
-- **League Flysystem AWS S3** - File storage
-- **Laravel Mix 6.0** - Asset bundling and compilation
-- **Guzzle HTTP 7.8** - HTTP client
-- **PHPUnit 11.0** - Testing framework
-- **Spatie Ignition** - Enhanced error pages
+# 🗄 2. Database Layer
 
-## Persyaratan Sistem
-- PHP >= 8.2
-- MySQL >= 5.7 atau MariaDB >= 10.3
-- Composer
-- Node.js & NPM
-- Web Server (Apache/Nginx)
-- Extension PHP yang dibutuhkan:
-  - OpenSSL
-  - PDO
-  - Mbstring
-  - Tokenizer
-  - XML
-  - Ctype
-  - JSON
-  - BCMath
-  - GD atau Imagick
+## ✔️ Digunakan
+- **Supabase PostgreSQL**
+- Semua operasi CRUD memakai request: https://<project>.supabase.co/rest/v1/<table>
 
+# 🎨 3. Frontend Stack
+
+| Teknologi | Status | Keterangan |
+|-----------|--------|------------|
+| **Bootstrap 5** | ✔️ | Framework UI utama. |
+| **jQuery** | ✔️ | Dependensi DataTables. |
+| **DataTables** | ✔️ | Tabel interaktif (sort, filter, pagination). |
+| **Font Awesome** | ✔️ | Icon library. |
+| **Alpine.js** | ✔️ | Tersedia melalui Livewire. |
+| **Dark Mode System** | ✔️ | Theme switching via localStorage. |
+---
+
+
+# ⚙️ 5. System Requirements
+
+### Server Requirements:
+- **PHP ≥ 8.2**
+- **Composer**
+- **Node.js (opsional)** – tidak wajib jika asset via CDN
+
+### PHP Extensions:
+- OpenSSL  
+- PDO  
+- Mbstring  
+- XML  
+- JSON  
+- Ctype  
+- BCMath  
+
+---
+
+# 🧩 6. System Architecture
+
+## 🔐 Authentication Flow
+1. User memasukkan email & password  
+2. Laravel mengirim request ke Supabase: GET /rest/v1/users?email=eq.<email>
+3. Jika password cocok → data disimpan ke: session()->put('user', [...])
+
+---
 ## Instalasi
 
 ### 1. Clone Repository
